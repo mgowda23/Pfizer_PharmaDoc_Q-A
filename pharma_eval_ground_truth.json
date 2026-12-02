@@ -1,0 +1,296 @@
+EVAL_SET = [
+    {
+        "id": "sample_blob_cover_00",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Cover Letter",
+        "expected_pages": [
+            0
+        ],
+        "question": "What are the recommended storage temperature, operating temperature range, and Operating Instructions number for AKTA ready flow kits?",
+        "expected_answer": "Recommended storage temperature is > +5°C, operating temperature is +2°C to +40°C, per Operating Instructions 28960345.",
+        "exact_match_fields": {
+            "operating_instructions": "28960345",
+            "storage_temp": "+5",
+            "operating_temp_high": "40",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "sample_blob_coq_low_01",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Certificate Of Quality",
+        "expected_pages": [
+            1
+        ],
+        "question": "For the AKTA ready Low Flow Kit (article 28 9301 82), what is the lot number, manufacture date, and expiration date?",
+        "expected_answer": "Lot Number 18356721, Date of Manufacture 20240315, Expiration Date 20260315.",
+        "exact_match_fields": {
+            "lot_number": "18356721",
+            "mfg_date": "20240315",
+            "exp_date": "20260315",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "sample_blob_pkg_02",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Packaging Specification",
+        "expected_pages": [
+            3,
+            4
+        ],
+        "question": "What is the packaging specification document number, blister tray material, and inner cushion thickness?",
+        "expected_answer": "Document PKG-SPEC-2023-0847 uses a PETG blister tray and a 1 inch thick PE Foam inner cushion.",
+        "exact_match_fields": {
+            "doc_number": "PKG-SPEC-2023-0847",
+            "blister_material": "PETG",
+            "cushion_material": "PE Foam",
+        },
+        "numeric_checks": [
+            {
+                "field": "cushion_thickness_in",
+                "expected_value": 1.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*(?:inch|in)",
+            }
+        ],
+    },
+    {
+        "id": "sample_blob_bse_03",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Bse/Tse Declaration",
+        "expected_pages": [
+            5
+        ],
+        "question": "What is the BSE/TSE assessment reference number, when is it valid until, and do the AKTA ready Flow Kits contain animal-origin materials?",
+        "expected_answer": "Assessment Reference BSE-RA-2023-AKTA-001, valid until 15 March 2028; the products do not contain materials of animal origin.",
+        "exact_match_fields": {
+            "assessment_ref": "BSE-RA-2023-AKTA-001",
+            "valid_until": "15 March 2028",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "sample_blob_mat_04",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Material Description",
+        "expected_pages": [
+            6
+        ],
+        "question": "What are the weight in grams, max operating pressure in MPa, and shelf life in years for the AKTA ready Gradient Flow Section With Inlets (part 29184612)?",
+        "expected_answer": "Weight is 380 g, max operating pressure is 5 MPa, and shelf life is 2 years.",
+        "exact_match_fields": {
+            "part_number": "29184612",
+        },
+        "numeric_checks": [
+            {
+                "field": "weight_g",
+                "expected_value": 380.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*g\b",
+            },
+            {
+                "field": "max_pressure_mpa",
+                "expected_value": 5.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*mpa",
+            },
+            {
+                "field": "shelf_life_years",
+                "expected_value": 2.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*years?",
+            },
+        ],
+    },
+    {
+        "id": "sample_blob_sup_05",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Supplier Qualification",
+        "expected_pages": [
+            7,
+            8
+        ],
+        "question": "For Cytiva Sweden AB, what is the supplier code, ISO 9001:2015 certificate number, and 12-month on-time delivery percentage?",
+        "expected_answer": "Supplier Code SUP-2019-0847, ISO 9001:2015 certificate QMS-SE-2021-4847, and On-Time Delivery 97.3%.",
+        "exact_match_fields": {
+            "supplier_code": "SUP-2019-0847",
+            "iso_9001_cert": "QMS-SE-2021-4847",
+        },
+        "numeric_checks": [
+            {
+                "field": "on_time_delivery_pct",
+                "expected_value": 97.3,
+                "pattern": r"(\d+(?:\.\d+)?)\s*%",
+            }
+        ],
+    },
+    {
+        "id": "sample_blob_coc_06",
+        "pdf_path": "/content/pharma-blob-sample.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Chain Of Custody",
+        "expected_pages": [
+            9
+        ],
+        "question": "In the Global Chain of Custody, where are the listed AKTA ready assemblies manufactured and which distribution center are they shipped to?",
+        "expected_answer": "Manufactured at Cytiva Eysins Facility in Switzerland and shipped to Cytiva Distribution Center, Marlborough, MA.",
+        "exact_match_fields": {
+            "mfg_site": "Eysins",
+            "dist_center": "Marlborough",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "test_blob_coq_batch_07",
+        "pdf_path": "/content/pharma-blob-test.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Certificate Of Quality",
+        "expected_pages": [
+            1,
+            2
+        ],
+        "question": "For West Item 4432/50 Grey FC under Quality Certificate No. 80372784-000010, what is the manufacture date, expiration date, and compound lot for batch D000291847?",
+        "expected_answer": "Batch D000291847 has Mfg Date 2024-10-02, Exp Date 2029-10-01, and Compound Lot CMP-24-C-00412.",
+        "exact_match_fields": {
+            "cert_number": "80372784-000010",
+            "batch_no": "D000291847",
+            "mfg_date": "2024-10-02",
+            "exp_date": "2029-10-01",
+            "compound_lot": "CMP-24-C-00412",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "test_blob_pkg_spec_08",
+        "pdf_path": "/content/pharma-blob-test.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Packaging Specification",
+        "expected_pages": [
+            4
+        ],
+        "question": "In WPS-SPEC-4432-REV-D, what is the packing density per bag, bags per carton, and max gross weight in kg?",
+        "expected_answer": "Packing density is 5,000 pcs per bag, 10 bags per carton, with a max gross weight of 18 kg.",
+        "exact_match_fields": {
+            "spec_doc": "WPS-SPEC-4432-REV-D",
+        },
+        "numeric_checks": [
+            {
+                "field": "pcs_per_bag",
+                "expected_value": 5000.0,
+                "pattern": r"5,?000\s*pcs",
+            },
+            {
+                "field": "bags_per_carton",
+                "expected_value": 10.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*bags",
+            },
+            {
+                "field": "max_gross_wt_kg",
+                "expected_value": 18.0,
+                "pattern": r"(\d+(?:\.\d+)?)\s*kg",
+            },
+        ],
+    },
+    {
+        "id": "test_blob_steris_09",
+        "pdf_path": "/content/pharma-blob-test.pdf",
+        "doc_category": "digital",
+        "expected_doc_type": "Certificate Of Quality",
+        "expected_pages": [
+            9
+        ],
+        "question": "In STERIS Certificate of Processing GTN-2025-0183A, what are the overall min dose (kGy), overall max dose (kGy), and dose uniformity ratio?",
+        "expected_answer": "Overall Min Dose is 26.8 kGy, Overall Max Dose is 38.4 kGy, and Dose Uniformity Ratio is 1.43.",
+        "exact_match_fields": {
+            "cert_id": "GTN-2025-0183A",
+        },
+        "numeric_checks": [
+            {
+                "field": "min_dose_kgy",
+                "expected_value": 26.8,
+                "pattern": r"26\.8\s*kgy",
+            },
+            {
+                "field": "max_dose_kgy",
+                "expected_value": 38.4,
+                "pattern": r"38\.4\s*kgy",
+            },
+            {
+                "field": "uniformity_ratio",
+                "expected_value": 1.43,
+                "pattern": r"1\.43",
+            },
+        ],
+    },
+    {
+        "id": "sample_docs_coa_10",
+        "pdf_path": "/content/Sample Documentation.pdf",
+        "doc_category": "scanned",
+        "expected_doc_type": "Certificate Of Quality",
+        "expected_pages": [
+            3
+        ],
+        "question": "For Kollidon SR Certificate No 48 (Batch 12657788Q0), what is the manufacturing date, release date, and retest date?",
+        "expected_answer": "Manufacturing date is 06/17/2025, release date is 08/29/2025, and retest date is 06/16/2029.",
+        "exact_match_fields": {
+            "batch": "12657788Q0",
+            "mfg_date": "06/17/2025",
+            "release_date": "08/29/2025",
+            "retest_date": "06/16/2029",
+        },
+        "numeric_checks": [],
+    },
+    {
+        "id": "sample_docs_sds_11",
+        "pdf_path": "/content/Sample Documentation.pdf",
+        "doc_category": "scanned",
+        "expected_doc_type": "Material Description",
+        "expected_pages": [
+            33,
+            34
+        ],
+        "question": "In the Kollidon SR Safety Data Sheet, what are the bulk density in kg/m3, thermal decomposition temperature in °C, and oral LD50 in mg/kg?",
+        "expected_answer": "Bulk density is 400 kg/m3, thermal decomposition is 305 °C, and oral LD50 is > 2,000 mg/kg.",
+        "exact_match_fields": {
+            "product": "Kollidon",
+        },
+        "numeric_checks": [
+            {
+                "field": "bulk_density_kg_m3",
+                "expected_value": 400.0,
+                "pattern": r"400\s*kg/m3",
+            },
+            {
+                "field": "decomp_temp_c",
+                "expected_value": 305.0,
+                "pattern": r"305\s*°?c",
+            },
+            {
+                "field": "oral_ld50_mg_kg",
+                "expected_value": 2000.0,
+                "pattern": r"2,?000\s*mg/kg",
+            },
+        ],
+    },
+    {
+        "id": "sample_sdf_coq_12",
+        "pdf_path": "/content/sample-sdf-document.pdf",
+        "doc_category": "scanned",
+        "expected_doc_type": "Certificate Of Quality",
+        "expected_pages": [
+            1
+        ],
+        "question": "In the Certificate of Quality for AKTA ready Gradient Flow Section With Inlets (article 29-1846-12), what is the lot number, manufacture date, and expiration date?",
+        "expected_answer": "Lot Number 17242818, Date of Manufacture 20210126, Expiration Date 20230126.",
+        "exact_match_fields": {
+            "lot_number": "17242818",
+            "mfg_date": "20210126",
+            "exp_date": "20230126",
+        },
+        "numeric_checks": [],
+    },
+]
+print(f"Loaded {len(EVAL_SET)} evaluation items.")
