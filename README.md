@@ -39,6 +39,38 @@ Evaluated across a **13-item benchmark** (`pharma_eval_ground_truth.json`) spann
 > *Note:* Initial ingestion on long scanned PDFs (such as 39-page scanned bundles) and Groq API rate limits (`429`) account for most of the scanned run latency; queries against an already-indexed store are substantially faster.
 
 ---
+## Status
+
+This is a working prototype built to validate the retrieval approach. It runs in a Colab notebook with a Gradio UI. I plan to turn it into a deployed full-stack application (see Roadmap).
+
+## Limitations
+
+- **Small evaluation set.** 13 questions (10 digital, 3 scanned) over 4 PDFs, 62 pages. It shows the approach works on this data; it does not show it generalizes. There is no larger or adversarial benchmark yet.
+- **Lenient retrieval metric.** Recall@5 counts a hit when a retrieved chunk's page range overlaps the expected page.
+- **Citations are page ranges.** Each chunk carries the page span of the logical document it came from, not the exact page the text is on.
+- **Numeric check is regex-based.** The scanned mean relative error of 33.33% comes from one Safety Data Sheet question, where 1 of 3 numeric values did not match its pattern. A miss is scored as 100% error, and I have not yet confirmed whether the cause is OCR, generation, or formatting.
+- **Rate limits can degrade segmentation silently.** If the LLM call fails, classification falls back to "Other" and the boundary check falls back to "same document". Groq 429 errors occurred during the 39-page scanned run.
+- **Slow ingestion of long scanned PDFs.** About 288 s for 39 pages, from OCR plus per-page LLM calls and rate limits. A 10-page digital PDF takes about 5 s.
+- **Confidence is not calibrated.** The displayed confidence is the average normalized fusion score, not a probability of correctness.
+- **Per-query overhead.** An extra LLM call routes each query, and the BM25 index is rebuilt on every query.
+- **One PDF per session, in memory.** Nothing persists between sessions.
+- **Notebook only.** No API service, container, authentication, tenant separation, or automated tests.
+- **No human-review step.** Answers are returned directly.
+- **Depends on a hosted LLM API** (Groq), so cost, latency, and data privacy depend on that provider.
+
+---
+
+## Roadmap
+
+1. Store the exact page on each chunk so citations point to the right page.
+2. Wrap the pipeline in a FastAPI service with Docker; run ingestion as a background job.
+3. Make LLM calls rate-limit aware (honor Retry-After, batch or cache boundary checks) and stop silent fallbacks.
+4. Build a larger held-out benchmark and a retrieval-regression check in CI; use unit-aware numeric checks.
+5. Move storage to PostgreSQL with pgvector, with tenant-scoped retrieval and authentication.
+6. Build a React and TypeScript frontend with a page viewer that jumps to the cited page.
+7. Add a human-review step with confidence signals, and evaluate a self-hosted model.
+
+---
 
 ## Repository Structure
 
